@@ -1,0 +1,160 @@
+What is a Database?
+The concept is simple - a database is a place to store data. More accurately, it is an organized collection of structured or unstructured information stored on a machine or in the cloud. One of the key differentiators from a flat file (e.g. a spreadsheet) is that a database includes a Database Management System (or DBMS) to handle user requests and data protocols.
+
+DBMS ->
+Database is a software that is used to store , organise and manage data
+It interacts with users , applications and databases to capture and analyze data
+Allows you to apply CRUD(Create, Retrieve, Update, and Delete) operations on data
+key features -> Data storage , Data Retrieval ,Data Manipulation , Data Security , Data Integrity , Data Independence , Concurrency Control , Backup and Recovery etc
+
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Types of Databases -
+ One popular way to categorize databases is to separate them into SQL and NoSQL categories.
+
+1. SQL (Structure query language/relational ) -> used to query (search for data) relational databases ( arranged into rows and columns).
+
+2. NoSQL (Not Only SQL/non-relation) -> Alternative systems to traditional SQL databases . Organises data into data structures other than rows and columns
+Types of NoSQL databases ->
+i) Key value databases -  A NoSQL database that stores the data as key and value pairs .
+A key -> unique identifier to find data
+A value -> actual data associated with the key . It can be text, numbers, images, JSON, or even binary data.
+Like a dictionary of hashmap in java 
+
+ii) Graph database -
+Stores data in the form of nodes and edges . Primarily used where we need to understand relationships between data 
+Edges -> represent relationship between nodes
+Nodes-> data
+Easy retrieval of related data better that SQL
+Usually paired with some other traditional databases
+
+iii) Column database -
+Uses column to store a record instead of a row 
+It is faster.
+The relationships between data are identified via the column key. 
+
+iv) Document Databases -
+Stores data in the form of a document .
+A document is a collection of info. related to an entity in the form of JSON , BSON or XML .
+Group of documents is called a collection .
+Example
+
+A document representing a student:
+
+{
+  "name": "Roshika",
+  "age": 20,
+  "branch": "CSE",
+  "skills": ["Java", "MongoDB", "React"]
+}
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+Schema and Data modeling ->
+
+What is a Schema?
+
+A schema is a set of rules that defines how data should be stored in a database.
+
+It specifies:
+
+What fields (attributes) exist
+What data type each field should have
+What values are allowed
+Any constraints on the data
+Example
+
+Suppose we have a Students database.
+
+Schema:
+
+Field	Data Type
+name	String
+age	Number
+email	String
+cgpa	Decimal
+
+Here,
+
+age must be a number.
+name must be text.
+cgpa can be a decimal number.
+
+The schema ensures only valid data is stored.
+
+What is Data Modeling?
+
+Data Modeling is the process of designing how data is organized and how different pieces of data relate to each other.
+
+Think of it as the blueprint of your database.
+
+It answers questions like:
+
+What collections/tables are needed?
+How are they connected?
+Should related data be stored together or separately?
+Schemas in SQL vs NoSQL
+SQL Databases
+
+Schemas are fixed.
+
+Example:
+
+Students
+---------------------
+id
+name
+age
+branch
+
+If you later want to add a new field:
+
+email
+
+You must update the table structure, and existing rows may also need to be updated.
+
+This process can be time-consuming for large databases.
+
+NoSQL Databases (MongoDB)
+
+Schemas are flexible.
+
+Document 1
+
+{
+  "name": "Roshika",
+  "age": 20
+}
+
+Document 2
+
+{
+  "name": "Aman",
+  "age": 21,
+  "email": "aman@gmail.com"
+}
+
+Notice that only the second document has an email field.
+This is perfectly valid in MongoDB.
+You don't have to update every document when adding a new field.
+
+Why is MongoDB Flexible?
+Since MongoDB stores data as documents, each document can have a different structure.
+
+Types of Data -
+
+1. Structured Data
+Structured data follows a fixed format and schema.
+ex - SQL
+
+2. Semi-Structured Data
+Semi-structured data has some organization but does not follow a fixed schema.
+
+ex- JSON,XML and BSON
+
+3. Unstructured Data
+Unstructured data has no predefined format.
+ex : images , vid , pdfs ets
+This type of data often requires additional processing before it can be analyzed.
+ex - file system
+
